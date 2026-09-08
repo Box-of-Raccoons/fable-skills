@@ -19,6 +19,7 @@ description: Use when fanning work out to subagents or worker agents — multi-r
 - One agent per working tree. Two agents in one checkout trample each other — serialize same-repo work; parallelize across repos.
 - Cross-repo contract changes land producer-first: the server (and its tests) merges before the consumer, even when both were built in parallel.
 - While a worker owns a repo, don't touch that repo yourself.
+- Dispatch in the background and keep orchestrating while workers run — review a finished worker, prep the next spec; don't idle on the slowest. If the harness over-delegates, cap it deterministically (e.g. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
 
 ## The worker prompt — self-contained, every time
 
@@ -26,6 +27,7 @@ description: Use when fanning work out to subagents or worker agents — multi-r
 - The exact spec: files and line ranges, the approach, and the WHY — workers make better local decisions when they know the invariant being protected.
 - Hard constraints restated even if they live in project docs: test policies (e.g. "additive assertions only"), commit-message rules, "read X fully before editing", "don't touch Y".
 - An escape hatch: "if the code contradicts this spec, STOP that item and report — don't force the change."
+- Review workers get a coverage charter: "report every issue you find, including low-confidence and low-severity ones, each with a confidence and severity attached — filtering happens downstream." Current models follow "only report high-severity issues" literally and silently drop real findings.
 - A required RETURN format: files touched, key logic quoted verbatim, what was verified by reading vs assumed, and explicit deviations from spec. Their final message is their only output — make it carry everything you need to review.
 
 ## Review — continuous, never batched
