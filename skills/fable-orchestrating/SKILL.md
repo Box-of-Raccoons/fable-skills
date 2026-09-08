@@ -11,8 +11,8 @@ description: Use when fanning work out to subagents or worker agents — multi-r
 
 ## Division of labor
 
-- **Workers: file edits only.** In many harnesses worker shell is denied or lands in the wrong cwd — say so in the prompt ("make file edits and desk-check them; the orchestrator runs all verification and git") so workers don't burn turns retrying.
-- **Orchestrator: everything else.** Create branches BEFORE dispatch (workers can't checkout), run every gate, write every commit, perform every merge.
+- **Workers run their own task-level gates.** Have each worker run its task's targeted checks (typecheck, focused tests) and report the real output — a worker that ran its checks reports far more usefully than one desk-checking from memory. Probe once rather than assuming shell is denied; a stale "workers can't run shell" belief needlessly serializes every gate through the orchestrator. Where shell truly is denied, say so in the prompt ("file edits and desk-check only; the orchestrator runs all verification").
+- **Orchestrator owns git — policy, not capability.** Workers can usually run git, which is exactly why the rule must be stated: parallel agents in one tree trample each other, and branch discipline needs one owner. Create branches BEFORE dispatch, write every commit, perform every merge.
 
 ## Scheduling
 
@@ -48,7 +48,7 @@ A worker that dies mid-task (crash, rate limit) leaves partial edits. Inspect th
 
 | Thought | Reality |
 |---|---|
-| "The worker says its tests pass" | Whose terminal? Run the gate yourself. |
+| "The worker says its tests pass" | Good evidence — and you still re-run the gate before integrating. |
 | "Its tests all pass — ship it" | Its tests can dodge the spec (a boundary written `>` with tests that avoid the boundary). Diff against the SPEC. |
 | "I'll review all the workers at the end" | Defects compound across tasks. Review at completion. |
 | "Same repo, different files — safe to parallelize" | Same tree = trampling. Serialize. |
