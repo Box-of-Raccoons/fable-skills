@@ -16,7 +16,7 @@ description: Use when fanning work out to subagents or worker agents — multi-r
 
 ## Scheduling
 
-- One agent per working tree. Two agents in one checkout trample each other — serialize same-repo work; parallelize across repos.
+- One agent per working tree. Two agents in one checkout trample each other — serialize same-repo work, or give each agent its own git worktree (the harness's worktree isolation for subagents); parallelize freely across repos.
 - Cross-repo contract changes land producer-first: the server (and its tests) merges before the consumer, even when both were built in parallel.
 - While a worker owns a repo, don't touch that repo yourself.
 - Dispatch in the background and keep orchestrating while workers run — review a finished worker, prep the next spec; don't idle on the slowest. If the harness over-delegates, cap it deterministically (e.g. `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`, `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`).
