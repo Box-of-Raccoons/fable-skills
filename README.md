@@ -1,8 +1,8 @@
 # fable-skills
 
-Claude Code skills that teach fast, inexpensive models to plan, implement, debug, orchestrate, and report with the discipline of Anthropic's most careful frontier models.
+Claude Code skills for planning, implementing, debugging, orchestrating, and reporting with evidence discipline.
 
-The content was distilled by Claude Fable 5 from its own working discipline, hardened with anti-rationalization patterns in the style of [obra's superpowers](https://github.com/obra/superpowers), and pressure-tested against Claude Opus subagents before release (see [TESTING.md](TESTING.md)).
+The content was distilled by Claude Fable 5 from its own working discipline and pressure-tested against Claude Opus subagents (see [TESTING.md](TESTING.md)). The 2026-09 revision cut it by about 40% for current models such as Opus 5.5. Rules that only told the model how to reason, and the anti-rationalization tables, are gone. What remains are the rules that make the model go get evidence (baselines, watching a test fail, re-running a worker's gate, exercising the original repro) plus facts about how agents behave in practice. Neither of those is something a stronger reasoner supplies on its own. The pre-trim version, aimed at smaller models, is tagged `v1-full`.
 
 ## The skills
 
@@ -16,7 +16,7 @@ The content was distilled by Claude Fable 5 from its own working discipline, har
 
 They chain: **planning → implementing → reporting**, with **debugging** whenever behavior surprises you and **orchestrating** wrapping implementing when the work fans out to agents.
 
-The common spine is evidence discipline: every claim is either *confirmed* (and names its evidence — a file:line, a command, an output) or *inferred* (and says so). Baselines are recorded before work starts, so "no regressions" means a diff between two numbers rather than a feeling. The rest is armor against the ways models rationalize under pressure — each skill ends with the exact escape-thoughts observed in testing, and what's wrong with them.
+The common spine is evidence discipline: every claim is either *confirmed* (and names its evidence — a file:line, a command, an output) or *inferred* (and says so). Baselines are recorded before work starts, so "no regressions" means a diff between two numbers rather than a feeling.
 
 ## Install
 

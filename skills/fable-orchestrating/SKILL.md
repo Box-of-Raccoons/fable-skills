@@ -36,7 +36,7 @@ Review each worker the moment it completes — full diff plus that task's gate �
 
 Before any commit:
 
-1. `git status`, then read the FULL diff against the spec — never just the report. Line-by-line for high-risk files; spot-check mechanical sweeps.
+1. `git status`, then read the FULL diff against the SPEC — never just the report, and never just its tests, which can dodge the spec (a boundary written `>` with tests that avoid the boundary). "Deviations: none" is a claim; the diff is the record. Line-by-line for high-risk files; spot-check mechanical sweeps.
 2. Independently verify every load-bearing claim ("boundaries covered", "this guard makes it safe") in the source. Workers over-claim; review agents produce plausible false positives — confirm findings before acting on them, and reject the ones that are intended behavior.
 3. Run the gates yourself: typecheck → targeted tests → full suite. Everything failing at once → suspect the environment before the code.
 4. Small mechanical fixes you make directly; design problems go back to the worker or get redone.
@@ -45,13 +45,3 @@ Before any commit:
 ## Failure handling
 
 A worker that dies mid-task (crash, rate limit) leaves partial edits. Inspect the diff FIRST: complete and coherent → review and finish it yourself; incomplete → clean the tree and relaunch. Never commit an unreviewed partial tree. Track one task per branch with blocked-by edges, so a dropped worker is visible as an in-progress task with no owner.
-
-## Red Flags — you are rationalizing
-
-| Thought | Reality |
-|---|---|
-| "The worker says its tests pass" | Good evidence — and you still re-run the gate before integrating. |
-| "Its tests all pass — ship it" | Its tests can dodge the spec (a boundary written `>` with tests that avoid the boundary). Diff against the SPEC. |
-| "I'll review all the workers at the end" | Defects compound across tasks. Review at completion. |
-| "Same repo, different files — safe to parallelize" | Same tree = trampling. Serialize. |
-| "The report says 'deviations: none'" | That's a claim. The diff is the record. |
